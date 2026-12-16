@@ -12,7 +12,7 @@
 | CT-04 — Վավեր հարցում ուղարկել (դրական) | Contact էջը բաց է, օգտագործվում են միայն թեստային տվյալներ | 1. Լրացնել բոլոր պարտադիր դաշտերը։ 2. Subject-ում ընտրել հասանելի տարբերակ։ 3. Սեղմել Send։ | `QA Automation`; `qa.automation@example.com`; subject՝ ցանկի առաջին վավեր տարբերակը; հաղորդագրություն՝ `Automated test message for the contact form validation flow.` | Ձևը հաջողությամբ ուղարկվում է և էջում հայտնվում է հաստատման հաղորդագրություն։ |
 | CT-05 — Պարտադիր դաշտի մեկ նիշ (սահմանային/դրական) | Contact էջը բաց է | 1. Անունում մուտքագրել մեկ նիշ։ 2. Մնացած դաշտերը լրացնել վավեր տվյալներով։ 3. Ուղարկել։ | Անուն՝ `A`; մնացածը՝ CT-04-ի տվյալներ | Եթե համակարգի պահանջներով մեկ նիշ անունը թույլատրելի է՝ ձևն ընդունվում է։ Եթե առկա է նվազագույն երկարության կանոն՝ համապատասխան դաշտային վավերացումն է ցուցադրվում։ Կատարման ժամանակ գրանցել կայքի փաստացի կանոնը։ |
 
-CT-01-ից CT-04-ը ավտոմատացված են `src/test/java/ContactFormTests.java`-ում։ CT-04-ը մեկ թեստային կոնտակտային գրառում է ուղարկում demo կայք՝ `example.com` պահուստավորված հասցեով։ CT-05-ը սահմանային դիտարկում է և մնում է ձեռքով հաստատվող՝ մինչև կայքի նվազագույն երկարության կանոնը հստակեցվի։
+CT-01-ից CT-04-ը ավտոմատացված են Page Object Model կառուցվածքով։ Թեստերը գտնվում են `src/test/java/com/toolshop/tests/ContactFormTests.java`-ում, իսկ էջի ընտրիչներն ու գործողությունները՝ `src/test/java/com/toolshop/pages/ContactPage.java`-ում։ CT-04-ը մեկ թեստային կոնտակտային գրառում է ուղարկում demo կայք՝ `example.com` պահուստավորված հասցեով։ CT-05-ը սահմանային դիտարկում է և մնում է ձեռքով հաստատվող՝ մինչև կայքի նվազագույն երկարության կանոնը հստակեցվի։
 
 ## API թեստ քեյսեր
 
@@ -25,6 +25,13 @@ Contact API-ի endpoint-ը `POST https://api.practicesoftwaretesting.com/message
 | API-CT-03 — Առանց մուտքի հաղորդագրությունների ցանկը փակ է (անվտանգության բացասական) | API-ն հասանելի է, access token չկա | 1. GET ուղարկել `/messages` endpoint-ին առանց Authorization header-ի։ 2. Ստուգել status code-ն։ | Authorization header չկա | Վերադարձվում է HTTP 401 Unauthorized։ |
 
 API քեյսերը ավտոմատացված են `src/test/java/ContactApiTests.java`-ում։ Swagger-ում success boolean է նկարագրված, սակայն իրական հաջող պատասխանը ստեղծված հաղորդագրության օբյեկտ էր. թեստը ստուգում է ստացված պատասխանի իրական դաշտերը։ API-ի փաստաթղթերում endpoint-ը նկարագրված է որպես email ուղարկող, ուստի դրական POST թեստը լռելյայն անջատված է։ Այն միացնելու համար գործարկել `mvnw.cmd -DrunContactPostTest=true -Dtest=ContactApiTests#validContactRequestReturnsSuccess test`։
+
+## Page Object Model կառուցվածք
+
+- `src/test/java/com/toolshop/framework/BaseUiTest.java` — ընդհանուր Chrome lifecycle-ը և WebDriver կարգավորումները։
+- `src/test/java/com/toolshop/pages/ContactPage.java` — Contact էջի selector-ները, գործողություններն ու ընթերցվող վիճակը։
+- `src/test/java/com/toolshop/testdata/ContactFormData.java` — UI թեստերի test data-ն։
+- `src/test/java/com/toolshop/tests/ContactFormTests.java` — թեստային քայլերն ու ստուգումները։ Այստեղ էջի CSS selector-ներ չկան. թեստը կանչում է `ContactPage` մեթոդները։
 
 ## Գործարկում
 

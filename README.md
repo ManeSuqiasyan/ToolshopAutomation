@@ -2,6 +2,8 @@
 
 Java 17+ / Maven / Selenium WebDriver / JUnit 5 ավտոմատ UI թեստեր։ Մանրամասն ներկայացման թեստ քեյսերը՝ [CONTACT_TEST_CASES.md](CONTACT_TEST_CASES.md)։
 
+Contact UI թեստերը կազմակերպված են Page Object Model-ով. `framework/BaseUiTest`-ը կառավարում է զննարկիչը, `pages/ContactPage`-ը պահում է էջի selector-ներն ու գործողությունները, `testdata/ContactFormData`-ն տալիս է փորձնական տվյալները, իսկ `tests/ContactFormTests`-ը պարունակում է ստուգումները։ API թեստերը առանձին են, քանի որ դրանք HTTP հարցումներ են և browser page object չեն օգտագործում։
+
 ## Windows-ում գործարկում
 
 Նախագծի պանակից բացել PowerShell կամ IntelliJ IDEA-ի Terminal-ը և գործարկել՝

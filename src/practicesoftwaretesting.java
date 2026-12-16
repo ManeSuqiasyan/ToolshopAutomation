@@ -122,7 +122,8 @@
  *
  * CONTACT FORM — քննության ներկայացման և ավտոմատացման քեյսերը
  * Մանրամասն քարտը՝ CONTACT_TEST_CASES.md, ավտոմատ կոդը՝
- * UI թեստերը՝ src/test/java/ContactFormTests.java, API թեստերը՝
+ * UI Page Object-ը՝ src/test/java/com/toolshop/pages/ContactPage.java,
+ * UI թեստերը՝ src/test/java/com/toolshop/tests/ContactFormTests.java, API թեստերը՝
  * src/test/java/ContactApiTests.java։ Contact API endpoint՝ POST /messages։
  * CT-01: Contact դաշտերի առկայություն (դրական)։
  * CT-02: բոլոր պարտադիր դաշտերը դատարկ ուղարկել (բացասական)։
